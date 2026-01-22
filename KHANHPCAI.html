@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHANHPC AI | Trợ lý AI thông minh</title>
+    <link rel="icon" href="GD.png">
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="css2.css" rel="stylesheet">
+    <!-- Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        :root {
+            /* Colors - Modern Gradient */
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: rgba(99, 102, 241, 0.1);
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            
+            /* Background */
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-hover: rgba(255, 255, 255, 0.05);
+            
+            /* Text */
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            
+            /* Borders */
+            --border: rgba(255, 255, 255, 0.1);
+            --border-light: rgba(255, 255, 255, 0.05);
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent) 0%, #3b82f6 100%);
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 0.75rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            
+            /* Border Radius */
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+            
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition: 250ms ease;
+            --transition-slow: 350ms ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 15px;
+        }
+
+        /* ===== APP LAYOUT ===== */
+        .app {
+            display: flex;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* ===== SIDEBAR ===== */
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 280px;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed; /* Thay đổi từ relative thành fixed */
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1000; /* Đảm bảo nằm trên nội dung */
+    transform: translateX(-100%);
+    transition: transform var(--transition);
+}
+
+.sidebar.active {
+    transform: translateX(0);
+}
+
+/* Thêm padding cho main-content để bù đắp khi sidebar hiển thị */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: margin-left var(--transition); /* Thêm transition */
+}
+
+/* Khi sidebar hiển thị, đẩy main-content sang phải */
+.sidebar.active ~ .main-content {
+    margin-left: 280px;
+}
+
+        .sidebar-header {
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .logo-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+        }
+
+        .new-chat-btn {
+            width: 100%;
+            padding: var(--space-md);
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            transition: all var(--transition);
+        }
+
+        .new-chat-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .history-section {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--space-lg);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-md);
+        }
+
+        .section-header h3 {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .chat-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .chat-item {
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .chat-item:hover {
+            background: var(--bg-hover);
+            border-color: var(--primary);
+        }
+
+        .chat-item.active {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .chat-title {
+            font-weight: 500;
+            font-size: 0.9375rem;
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chat-preview {
+            font-size: 0.8125rem;
+            color: var(--text-tertiary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sidebar-footer {
+            padding: var(--space-lg);
+            border-top: 1px solid var(--border);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm);
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-md);
+            background: var(--gradient-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 500;
+        }
+
+        .user-info h4 {
+            font-weight: 500;
+            font-size: 0.9375rem;
+        }
+
+        .user-info p {
+            font-size: 0.8125rem;
+            color: var(--text-tertiary);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .main-header {
+            height: 64px;
+            padding: 0 var(--space-xl);
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .menu-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .menu-toggle:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .model-selector {
+            position: relative;
+        }
+
+        .model-badge {
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .model-badge:hover {
+            background: var(--bg-hover);
+            border-color: var(--border);
+        }
+
+        .model-dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            width: 260px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            padding: var(--space-sm);
+            display: none;
+            z-index: 1000;
+        }
+
+        .model-dropdown.show {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .model-option {
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: 2px;
+        }
+
+        .model-option:hover {
+            background: var(--bg-hover);
+        }
+
+        .model-option.active {
+            background: var(--primary-light);
+            border: 1px solid var(--primary);
+        }
+
+        .model-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9375rem;
+        }
+
+        .header-center {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xl);
+        }
+
+        .chat-stats {
+            display: flex;
+            gap: var(--space-xl);
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .stat-value {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .header-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .header-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        /* Chat Container */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: var(--space-xl);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-xl);
+            background: var(--bg-primary);
+            z-index: 1;
+        }
+
+        .welcome-logo {
+            width: 96px;
+            height: 96px;
+            border-radius: var(--radius-2xl);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: var(--space-xl);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-md);
+            text-align: center;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+            line-height: 1.6;
+        }
+
+        .quick-starters {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+            max-width: 800px;
+        }
+
+        .starter-card {
+            padding: var(--space-lg);
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .starter-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .starter-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .starter-card h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .starter-card p {
+            font-size: 0.9375rem;
+            color: var(--text-tertiary);
+            margin-bottom: var(--space-md);
+        }
+
+        .starter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .tag {
+            padding: 2px 8px;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+
+        /* Chat Messages */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--space-md);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+
+        .message {
+            display: flex;
+            gap: var(--space-md);
+            max-width: 85%;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .user-message {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .ai-message {
+            align-self: flex-start;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .user-message .message-avatar {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .ai-message .message-avatar {
+            background: var(--gradient-accent);
+            color: white;
+        }
+
+        .message-content {
+            padding: var(--space-lg);
+            border-radius: var(--radius-xl);
+            line-height: 1.6;
+            max-width: 100%;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .user-message .message-content {
+            background: var(--primary-light);
+            border: 1px solid var(--primary);
+            border-bottom-right-radius: var(--radius-sm);
+        }
+
+        .ai-message .message-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-bottom-left-radius: var(--radius-sm);
+        }
+
+        .message-text {
+            word-wrap: break-word;
+            white-space: pre-wrap;
+            font-size: 0.9375rem;
+        }
+
+        .message-text pre {
+            background: #1a1a2e;
+            color: #f8f8f2;
+            padding: var(--space-md);
+            border-radius: var(--radius-lg);
+            overflow-x: auto;
+            margin: var(--space-md) 0;
+            border: 1px solid var(--border-light);
+        }
+
+        .message-text code {
+            font-family: 'Monaco', 'Courier New', monospace;
+            background: var(--bg-tertiary);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid var(--border-light);
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 4px;
+            margin-top: var(--space-md);
+            padding-top: var(--space-md);
+            border-top: 1px solid var(--border-light);
+        }
+
+        .message-action {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-md);
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-light);
+            color: var(--text-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-size: 0.875rem;
+        }
+
+        .message-action:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        /* Input Area */
+        .input-container {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: var(--space-lg);
+            border: 1px solid var(--border);
+            margin-top: var(--space-lg);
+        }
+
+        .input-tools {
+            display: flex;
+            gap: var(--space-xs);
+            margin-bottom: var(--space-md);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .tool-btn {
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .tool-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            border-color: var(--border);
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: var(--space-md);
+            align-items: flex-end;
+        }
+
+        textarea {
+            flex: 1;
+            padding: var(--space-md);
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            color: var(--text-primary);
+            font-size: 0.9375rem;
+            font-family: inherit;
+            resize: none;
+            min-height: 56px;
+            max-height: 120px;
+            outline: none;
+            transition: all var(--transition);
+            line-height: 1.5;
+        }
+
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+        }
+
+        .send-btn {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            font-size: 1.125rem;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Settings Panel */
+        .settings-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 380px;
+            height: 100vh;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border);
+            transform: translateX(100%);
+            transition: transform var(--transition);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .settings-panel.show {
+            transform: translateX(0);
+        }
+
+        .panel-header {
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-tertiary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-header h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .panel-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--space-lg);
+        }
+
+        .settings-section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .settings-section h4 {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+            padding-bottom: var(--space-sm);
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .settings-item {
+            padding: var(--space-md);
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            margin-bottom: var(--space-sm);
+        }
+
+        .settings-item label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: var(--space-sm);
+            font-size: 0.9375rem;
+        }
+
+        .settings-item input[type="range"] {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-tertiary);
+            border-radius: 3px;
+            outline: none;
+            margin: var(--space-md) 0;
+            -webkit-appearance: none;
+        }
+
+        .settings-item input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            border: 2px solid var(--bg-primary);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8125rem;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+        }
+
+        .value-display {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.125rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            border: 2px solid var(--border);
+            background: var(--bg-tertiary);
+            cursor: pointer;
+        }
+
+        .checkbox-label input[type="checkbox"]:checked {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(4px);
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(99, 102, 241, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: var(--space-xl);
+            right: var(--space-xl);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .toast {
+            padding: var(--space-md);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all var(--transition);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .toast.success .toast-icon {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .toast.error .toast-icon {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .toast.info .toast-icon {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                position: fixed;
+                height: 100vh;
+                z-index: 100;
+            }
+            
+            .quick-starters {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-header {
+                padding: 0 var(--space-lg);
+            }
+            
+            .chat-container {
+                padding: var(--space-lg);
+            }
+            
+            .chat-stats {
+                display: none;
+            }
+            
+            .message {
+                max-width: 95%;
+            }
+            
+            .settings-panel {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-title {
+                font-size: 2rem;
+            }
+            
+            .input-tools {
+                flex-wrap: wrap;
+            }
+            
+            .tool-btn {
+                flex: 1;
+                min-width: calc(50% - 4px);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>KHANHPCAI</h1>
+                        <p>AI Assistant</p>
+                    </div>
+                </div>
+                <button class="new-chat-btn" id="newChatBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>Cuộc trò chuyện mới</span>
+                </button>
+            </div>
+
+            <div class="history-section">
+                <div class="section-header">
+                    <h3>Lịch sử hội thoại</h3>
+                    <button class="header-btn" id="clearHistoryBtn">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div class="chat-list" id="chatList">
+                    <!-- Chat items will be loaded here -->
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <h4>Tài khoản khách</h4>
+                        <p>KHANHPC API Pro</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="main-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="model-selector">
+                        <div class="model-badge" id="modelBadge">
+                            <i class="fas fa-robot"></i>
+                            <span id="currentModel">Llama 3.3 70B</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="model-dropdown" id="modelDropdown">
+                            <div class="model-option active" data-model="llama-3.3-70b-versatile">
+                                <div class="model-icon">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <div>
+                                    <div style="font-weight: 500;">Llama 3.3 70B</div>
+                                    <div style="font-size: 0.8125rem; color: var(--text-tertiary);">Tốt nhất - Đa năng</div>
+                                </div>
+                            </div>
+                            <div class="model-option" data-model="llama-3.1-8b-instant">
+                                <div class="model-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <div style="font-weight: 500;">Llama 3.1 8B</div>
+                                    <div style="font-size: 0.8125rem; color: var(--text-tertiary);">Nhanh - Hiệu quả</div>
+                                </div>
+                            </div>
+                            <div class="model-option" data-model="mixtral-8x7b-32768">
+                                <div class="model-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div>
+                                    <div style="font-weight: 500;">Mixtral 8x7B</div>
+                                    <div style="font-size: 0.8125rem; color: var(--text-tertiary);">Code & Kỹ thuật</div>
+                                </div>
+                            </div>
+                            <div class="model-option" data-model="gemma2-9b-it">
+                                <div class="model-icon">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                <div>
+                                    <div style="font-weight: 500;">Gemma2 9B</div>
+                                    <div style="font-size: 0.8125rem; color: var(--text-tertiary);">Sáng tạo & Ý tưởng</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-center">
+                    <div class="chat-stats">
+                        <div class="stat">
+                            <div class="stat-value" id="totalTokens">0</div>
+                            <div class="stat-label">Tokens</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="totalMessages">0</div>
+                            <div class="stat-label">Tin nhắn</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="apiStatus">✓</div>
+                            <div class="stat-label">API</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button class="header-btn" id="themeToggle" title="Đổi giao diện">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="header-btn" id="exportBtn" title="Xuất chat">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button class="header-btn" id="settingsToggle" title="Cài đặt">
+                        <i class="fas fa-sliders-h"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Container -->
+            <div class="chat-container">
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-logo">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h1 class="welcome-title">Chào mừng đến với KHANHPC AI</h1>
+                    <p class="welcome-subtitle">
+                        Trợ lý AI thông minh với tốc độ siêu nhanh, hỗ trợ đa nhiệm và xử lý chuyên sâu.
+                        Được cung cấp bởi Groq Cloud với công nghệ tiên tiến nhất.
+                    </p>
+                    
+                    <div class="quick-starters">
+                        <div class="starter-card" data-prompt="Viết code Python để phân tích dữ liệu với pandas">
+                            <div class="starter-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Phân tích dữ liệu</h3>
+                            <p>Code Python để phân tích và visualize dữ liệu</p>
+                            <div class="starter-tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">Data</span>
+                                <span class="tag">Analysis</span>
+                            </div>
+                        </div>
+                        
+                        <div class="starter-card" data-prompt="Thiết kế UI/UX cho ứng dụng mobile">
+                            <div class="starter-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h3>Thiết kế UI/UX</h3>
+                            <p>Tạo wireframe và thiết kế giao diện</p>
+                            <div class="starter-tags">
+                                <span class="tag">Design</span>
+                                <span class="tag">UI/UX</span>
+                                <span class="tag">Mobile</span>
+                            </div>
+                        </div>
+                        
+                        <div class="starter-card" data-prompt="Viết kế hoạch kinh doanh cho startup">
+                            <div class="starter-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <h3>Kế hoạch kinh doanh</h3>
+                            <p>Xây dựng chiến lược kinh doanh</p>
+                            <div class="starter-tags">
+                                <span class="tag">Business</span>
+                                <span class="tag">Startup</span>
+                                <span class="tag">Plan</span>
+                            </div>
+                        </div>
+                        
+                        <div class="starter-card" data-prompt="Giải thích machine learning cho người mới">
+                            <div class="starter-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3>Học máy cơ bản</h3>
+                            <p>Giải thích các khái niệm AI/ML</p>
+                            <div class="starter-tags">
+                                <span class="tag">AI</span>
+                                <span class="tag">ML</span>
+                                <span class="tag">Education</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="chat-messages" id="chatMessages" style="display: none;">
+                    <!-- Messages will be loaded here -->
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-container">
+                    <div class="input-tools">
+                        <button class="tool-btn" id="formatCodeBtn">
+                            <i class="fas fa-code"></i>
+                            <span>Định dạng Code</span>
+                        </button>
+                        <button class="tool-btn" id="translateBtn">
+                            <i class="fas fa-language"></i>
+                            <span>Dịch</span>
+                        </button>
+                        <button class="tool-btn" id="summarizeBtn">
+                            <i class="fas fa-compress"></i>
+                            <span>Tóm tắt</span>
+                        </button>
+                        <button class="tool-btn" id="improveBtn">
+                            <i class="fas fa-magic"></i>
+                            <span>Cải thiện</span>
+                        </button>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="userInput" 
+                            placeholder="Nhập tin nhắn của bạn... (Shift + Enter để xuống dòng, Enter để gửi)"
+                            rows="1"
+                        ></textarea>
+                        <button id="sendButton" class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div class="settings-panel" id="settingsPanel">
+            <div class="panel-header">
+                <h3><i class="fas fa-cog"></i> Cài đặt</h3>
+                <button class="header-btn" id="closeSettingsBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="panel-content">
+                <div class="settings-section">
+                    <h4><i class="fas fa-sliders-h"></i> Cài đặt AI</h4>
+                    
+                    <div class="settings-item">
+                        <label>Temperature: <span class="value-display" id="tempValue">0.7</span></label>
+                        <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+                        <div class="slider-labels">
+                            <span>Chính xác</span>
+                            <span>Sáng tạo</span>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <label>Max Tokens: <span class="value-display" id="tokensValue">2048</span></label>
+                        <input type="range" id="maxTokens" min="256" max="8192" step="256" value="2048">
+                    </div>
+                    
+                    <div class="settings-item">
+                        <label>Context Memory: <span class="value-display" id="contextValue">20</span> tin nhắn</label>
+                        <input type="range" id="contextWindow" min="5" max="50" step="5" value="20">
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h4><i class="fas fa-eye"></i> Giao diện</h4>
+                    
+                    <div class="settings-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="darkMode" checked>
+                            <span>Chế độ tối (Dark Mode)</span>
+                        </label>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="autoScroll" checked>
+                            <span>Tự động cuộn khi có tin nhắn mới</span>
+                        </label>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="markdownRender" checked>
+                            <span>Hiển thị Markdown & Code Highlight</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h4><i class="fas fa-database"></i> Quản lý dữ liệu</h4>
+                    
+                    <div class="settings-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="autoSave" checked>
+                            <span>Tự động lưu lịch sử chat</span>
+                        </label>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <button class="tool-btn" style="width: 100%; margin-bottom: var(--space-sm);" id="exportAllBtn">
+                            <i class="fas fa-file-export"></i> Xuất toàn bộ lịch sử
+                        </button>
+                        <button class="tool-btn" style="width: 100%; background: rgba(239, 68, 68, 0.1); color: var(--danger);" id="clearAllBtn">
+                            <i class="fas fa-trash-alt"></i> Xóa toàn bộ dữ liệu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner"></div>
+        </div>
+
+        <!-- Toast Container -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+<script src="app.js"></script>
+    <script src="highlight.min.js"></script>
+    <script src="markdown-it.min.js"></script>
+</body>
+</html>
